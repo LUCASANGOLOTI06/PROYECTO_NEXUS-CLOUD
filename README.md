@@ -1,16 +1,42 @@
 <div align="center">
 
-# ☁️ Project Nexus-Cloud
+<img src="docs/img/logo.png" alt="Logo de Nexus-Cloud" width="220">
+
+# Project Nexus-Cloud
 
 **Plataforma Cloud Soberana y Autónoma**
 
 *Una nube privada que se vigila sola y reacciona ante ataques.*
 
 ![Estado](https://img.shields.io/badge/estado-Sprint%201%20en%20curso-0E7FB8)
-![Proxmox](https://img.shields.io/badge/Proxmox-VE-E57000?logo=proxmox&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-k3s-326CE5?logo=kubernetes&logoColor=white)
-![Ansible](https://img.shields.io/badge/Ansible-automatización-EE0000?logo=ansible&logoColor=white)
 ![Open Source](https://img.shields.io/badge/licencias-0%20€-34D399)
+
+**Infraestructura**
+
+![Proxmox](https://img.shields.io/badge/Proxmox_VE-E57000?logo=proxmox&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/Ubuntu_Server-E95420?logo=ubuntu&logoColor=white)
+![Ansible](https://img.shields.io/badge/Ansible-EE0000?logo=ansible&logoColor=white)
+![MinIO](https://img.shields.io/badge/MinIO-C72E49?logo=minio&logoColor=white)
+
+**Plataforma y redes**
+
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white)
+![k3s](https://img.shields.io/badge/k3s-FFC61C?logo=k3s&logoColor=black)
+![Cilium](https://img.shields.io/badge/Cilium_(eBPF)-F8C517?logo=cilium&logoColor=black)
+![Keycloak](https://img.shields.io/badge/Keycloak-4D4D4D?logo=keycloak&logoColor=white)
+![Velero](https://img.shields.io/badge/Velero-1E6FA8)
+
+**IA, observabilidad y seguridad**
+
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=white)
+![Falco](https://img.shields.io/badge/Falco-00AEC7?logo=falco&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-000000?logo=ollama&logoColor=white)
+
+**Gestión del proyecto**
+
+![Trello](https://img.shields.io/badge/Trello-0052CC?logo=trello&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)
 
 Proyecto Intermodular · 2º ASIR · CPIFP Alan Turing
 
@@ -136,6 +162,7 @@ Metodología ágil con **sprints de 2 semanas** (10 sprints en total), organizad
 ```
 nexus-cloud/
 ├── docs/           # Documentación por sprint y capturas de pantalla
+│   ├── img/        # Logo e imágenes del README
 │   └── sprint1/
 ├── infra/          # Diseño e inventario de la infraestructura
 ├── ansible/        # Playbooks de configuración de las máquinas
