@@ -1,10 +1,6 @@
 <div align="center">
 
-<img src="docs/img/logo.png" alt="Logo de Nexus-Cloud" width="220">
-
-# Project Nexus-Cloud
-
-**Plataforma Cloud Soberana y Autónoma**
+<img src="docs/img/banner.svg" alt="Project Nexus-Cloud · Plataforma Cloud Soberana y Autónoma" width="100%">
 
 *Una nube privada que se vigila sola y reacciona ante ataques.*
 
@@ -162,7 +158,7 @@ Metodología ágil con **sprints de 2 semanas** (10 sprints en total), organizad
 ```
 nexus-cloud/
 ├── docs/           # Documentación por sprint y capturas de pantalla
-│   ├── img/        # Logo e imágenes del README
+│   ├── img/        # Banner e imágenes del README
 │   └── sprint1/
 ├── infra/          # Diseño e inventario de la infraestructura
 ├── ansible/        # Playbooks de configuración de las máquinas
