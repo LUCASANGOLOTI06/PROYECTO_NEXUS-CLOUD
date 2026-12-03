@@ -157,15 +157,41 @@ Metodología ágil con **sprints de 2 semanas** (10 sprints en total), organizad
 
 ```
 nexus-cloud/
-├── docs/           # Documentación por sprint y capturas de pantalla
-│   ├── img/        # Banner e imágenes del README
-│   └── sprint1/
-├── infra/          # Diseño e inventario de la infraestructura
-├── ansible/        # Playbooks de configuración de las máquinas
-├── kubernetes/     # Manifiestos y configuración del clúster
-├── aiops/          # Script de respuesta automática e integración con la IA
-└── README.md
+├── README.md
+├── .gitignore                                   # Evita subir secretos y archivos temporales
+│
+├── docs/                                        # Documentación técnica centralizada
+│   ├── README.md
+│   ├── Nexus-Cloud_Documentacion_Tecnica.docx   # Documento central (Word, editable)
+│   ├── Nexus-Cloud_Documentacion_Tecnica.pdf    # Copia en PDF para leer en GitHub
+│   ├── img/                                     # Banner y logo del README
+│   └── capturas/                                # Capturas de pantalla, una carpeta por sprint
+│       ├── sprint1/                             # Infraestructura en Proxmox
+│       ├── sprint2/                             # Automatización con Ansible
+│       ├── sprint3/                             # Clúster Kubernetes (k3s)
+│       ├── sprint4/                             # Red y políticas con Cilium
+│       ├── sprint5/                             # Identidad con Keycloak
+│       ├── sprint6/                             # Monitorización con Prometheus y Grafana
+│       ├── sprint7/                             # Detección con Falco
+│       ├── sprint8/                             # IA y respuesta automática
+│       ├── sprint9/                             # Backups con Velero y MinIO
+│       └── sprint10/                            # Pruebas finales y defensa
+│
+├── infra/                                       # Diseño e inventario de la infraestructura
+│   ├── README.md
+│   └── inventario.md
+│
+├── ansible/                                     # Playbooks de configuración de las máquinas
+│   └── README.md
+│
+├── kubernetes/                                  # Configuración del clúster: Cilium, Keycloak y Velero
+│   └── README.md
+│
+└── aiops/                                       # Respuesta automática e integración con la IA
+    └── README.md
 ```
+
+> Las capturas se nombran `S<sprint>-<número>-descripcion.png` (por ejemplo, `docs/capturas/sprint1/S1-04-cpu-host.png`), con la misma numeración que en la documentación.
 
 ---
 
@@ -173,7 +199,8 @@ nexus-cloud/
 
 | Documento | Descripción |
 |---|---|
-| [Sprint 1 · Infraestructura](docs/sprint1/) | Creación de las VMs y los LXC en Proxmox, paso a paso |
+| [Documentación técnica (PDF)](docs/Nexus-Cloud_Documentacion_Tecnica.pdf) | Documento central del proyecto, sprint a sprint |
+| [Documentación técnica (Word)](docs/Nexus-Cloud_Documentacion_Tecnica.docx) | Versión editable del mismo documento |
 | [Inventario](infra/inventario.md) | Máquinas, recursos y roles |
 
 ---
