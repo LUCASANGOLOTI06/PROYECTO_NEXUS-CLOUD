@@ -70,7 +70,7 @@ Y si algo se pierde, **Velero** lo restaura desde las copias guardadas en **MinI
 <img src="docs/img/arquitectura.png" alt="Arquitectura de Nexus-Cloud" width="100%">
 </div>
 
-### Máquinas
+### 🖥️ Máquinas
 
 | Máquina | Tipo | ID | Sistema | vCPU | RAM | Disco | Función |
 |---|---|---|---|---|---|---|---|
@@ -80,7 +80,7 @@ Y si algo se pierde, **Velero** lo restaura desde las copias guardadas en **MinI
 | `nex-ollama` | LXC | 163 | Ubuntu 22.04 | 3 | 4 GB | 20 GB | IA local |
 | **Total** | | | | **8** | **12,5 GB** | **~120 GB** | |
 
-### Redes
+### 🌐 Redes
 
 | Red | Direccionamiento | Uso |
 |---|---|---|
