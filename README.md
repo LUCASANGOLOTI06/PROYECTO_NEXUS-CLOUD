@@ -4,7 +4,7 @@
 
 *Una nube privada que se vigila sola y reacciona ante ataques.*
 
-![Estado](https://img.shields.io/badge/estado-Sprint%201%20en%20curso-0E7FB8)
+![Estado](https://img.shields.io/badge/estado-Sprint%201%20completado-34D399)
 ![Open Source](https://img.shields.io/badge/licencias-0%20€-34D399)
 
 **Infraestructura**
@@ -66,41 +66,26 @@ Y si algo se pierde, **Velero** lo restaura desde las copias guardadas en **MinI
 
 ## 🏗️ Arquitectura
 
-```mermaid
-flowchart LR
-    U["👤 Usuarios y administrador"] -->|login| KC
-
-    subgraph PVE["Proxmox de clase · pool-PIASI-NEX"]
-        subgraph K8S["Clúster Kubernetes (k3s)"]
-            N1["VM k8s-1 · server"]
-            N2["VM k8s-2 · worker"]
-            KC["Keycloak"]
-            CIL["Cilium (eBPF)"]
-            FAL["Falco"]
-            MON["Prometheus + Grafana"]
-            VEL["Velero"]
-            RESP["Script de respuesta"]
-        end
-        OLL["LXC Ollama · IA local"]
-        MIN["LXC MinIO · backups S3"]
-    end
-
-    FAL -->|alerta| RESP
-    RESP -->|analiza| OLL
-    RESP -->|aísla el pod| CIL
-    VEL -->|copias| MIN
-    MON -.->|métricas| K8S
-```
+<div align="center">
+<img src="docs/img/arquitectura.png" alt="Arquitectura de Nexus-Cloud" width="100%">
+</div>
 
 ### Máquinas
 
-| Máquina | Tipo | Sistema | vCPU | RAM | Disco | Función |
-|---|---|---|---|---|---|---|
-| `nex-k8s-1` | VM | Ubuntu Server 26.04 | 2 | 4 GB | 30 GB | Nodo server de Kubernetes |
-| `nex-k8s-2` | VM | Ubuntu Server 26.04 | 2 | 4 GB | 30 GB | Nodo worker de Kubernetes |
-| `nex-minio` | LXC | Ubuntu 22.04 | 1 | 512 MB | 8 + 30 GB | Almacén de backups |
-| `nex-ollama` | LXC | Ubuntu 22.04 | 3 | 4 GB | 20 GB | IA local |
-| **Total** | | | **8** | **12,5 GB** | **~120 GB** | |
+| Máquina | Tipo | ID | Sistema | vCPU | RAM | Disco | Función |
+|---|---|---|---|---|---|---|---|
+| `nex-k8s-1` | VM | 150 | Ubuntu Server 26.04 | 2 | 4 GB | 30 GB | Nodo server de Kubernetes |
+| `nex-k8s-2` | VM | 151 | Ubuntu Server 26.04 | 2 | 4 GB | 30 GB | Nodo worker de Kubernetes |
+| `nex-minio` | LXC | 162 | Ubuntu 22.04 | 1 | 512 MB | 8 + 30 GB | Almacén de backups |
+| `nex-ollama` | LXC | 163 | Ubuntu 22.04 | 3 | 4 GB | 20 GB | IA local |
+| **Total** | | | | **8** | **12,5 GB** | **~120 GB** | |
+
+### Redes
+
+| Red | Direccionamiento | Uso |
+|---|---|---|
+| `vmbr17` · Red de clase | DHCP | Salida a internet y administración desde los PCs del aula |
+| `vnetNEX` · Red del proyecto | `10.10.10.0/24` · IPs fijas (`.11` a `.14`) | Comunicación interna y aislada entre las máquinas |
 
 > **¿Por qué VMs y LXC?** Kubernetes va en máquinas virtuales porque Cilium y Falco necesitan su propio kernel. MinIO y Ollama van en contenedores LXC porque no lo necesitan y así consumen muchos menos recursos.
 
@@ -142,14 +127,14 @@ Metodología ágil con **sprints de 2 semanas** (10 sprints en total), organizad
 | 🤖 Incremento 2 | 6–8 | Mediados de abril | Monitorización, Falco e IA con respuesta automática | ⏳ Pendiente |
 | 🚀 Entrega final | 9–10 | Mayo | Backups con Velero, pruebas, documentación y defensa | ⏳ Pendiente |
 
-### Progreso del Sprint 1
+### Sprint 1 · Infraestructura en Proxmox ✅
 
-- [ ] Crear la VM `nex-k8s-1`
-- [ ] Crear la VM `nex-k8s-2`
-- [ ] Crear el LXC `nex-minio`
-- [ ] Crear el LXC `nex-ollama`
-- [ ] Verificar la red y el acceso por SSH
-- [ ] Documentar el inventario
+- [x] Crear e instalar las VMs `nex-k8s-1` y `nex-k8s-2`
+- [x] Crear los LXC `nex-minio` y `nex-ollama`
+- [x] Configurar la red de clase y la red interna del proyecto
+- [x] Ampliar el volumen raíz de las VMs a todo el disco
+- [x] Verificar la red y el acceso por SSH
+- [x] Documentar el inventario y el Sprint 1
 
 ---
 
@@ -164,7 +149,7 @@ nexus-cloud/
 │   ├── README.md
 │   ├── Nexus-Cloud_Documentacion_Tecnica.docx   # Documento central (Word, editable)
 │   ├── Nexus-Cloud_Documentacion_Tecnica.pdf    # Copia en PDF para leer en GitHub
-│   ├── img/                                     # Banner y logo del README
+│   ├── img/                                     # Banner, logo y diagrama de arquitectura
 │   └── capturas/                                # Capturas de pantalla, una carpeta por sprint
 │       ├── sprint1/                             # Infraestructura en Proxmox
 │       ├── sprint2/                             # Automatización con Ansible
@@ -178,8 +163,7 @@ nexus-cloud/
 │       └── sprint10/                            # Pruebas finales y defensa
 │
 ├── infra/                                       # Diseño e inventario de la infraestructura
-│   ├── README.md
-│   └── inventario.md
+│   └── README.md
 │
 ├── ansible/                                     # Playbooks de configuración de las máquinas
 │   └── README.md
@@ -201,13 +185,13 @@ nexus-cloud/
 |---|---|
 | [Documentación técnica (PDF)](docs/Nexus-Cloud_Documentacion_Tecnica.pdf) | Documento central del proyecto, sprint a sprint |
 | [Documentación técnica (Word)](docs/Nexus-Cloud_Documentacion_Tecnica.docx) | Versión editable del mismo documento |
-| [Inventario](infra/inventario.md) | Máquinas, recursos y roles |
+| [Infraestructura e inventario](infra/) | Máquinas, redes, recursos y decisiones de diseño |
 
 ---
 
 ## ⚠️ Seguridad del repositorio
 
-Este repositorio **no contiene contraseñas, claves privadas, tokens ni direcciones internas**. Los secretos se gestionan fuera de Git.
+Este repositorio **no contiene contraseñas, claves privadas, tokens ni direcciones de la red del centro**. Los secretos se gestionan fuera de Git.
 
 ---
 
