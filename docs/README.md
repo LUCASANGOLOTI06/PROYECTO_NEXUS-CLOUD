@@ -1,20 +1,18 @@
 # 📚 Documentación
 
-Toda la documentación técnica del proyecto está centralizada en **un único documento**, que se va completando sprint a sprint.
+La documentación técnica del proyecto es **un único documento** que se va ampliando sprint a sprint. Al cerrar cada sprint se guarda una carpeta con la versión del documento hasta ese punto.
 
 ## Contenido
 
-| Elemento | Descripción |
+| Carpeta | Descripción |
 |---|---|
-| `Nexus-Cloud_Documentacion_Tecnica.pdf` | Documentación técnica para leer directamente en GitHub |
-| `Nexus-Cloud_Documentacion_Tecnica.docx` | Versión editable (Word) del mismo documento |
 | `img/` | Banner, logo y diagrama de arquitectura |
-| `capturas/` | Capturas de pantalla, una carpeta por sprint |
+| [`sprint1/`](sprint1/) | Documentación hasta el Sprint 1, en PDF y en Word |
 
 ## Convenciones
 
-- **Capturas:** se nombran `S<sprint>-<número>-descripcion.png` (por ejemplo, `S1-04-cpu-host.png`) y se guardan en `capturas/sprint<N>/`.
 - **Cada sprint** es un capítulo del documento, con la misma estructura: introducción, desarrollo, verificación, problemas encontrados y conclusiones.
+- **Cada carpeta `sprintN/`** contiene el documento en **PDF** (para leerlo en GitHub) y en **Word** (para seguir editándolo).
 - **Edición por turnos:** Git no puede mezclar cambios en un Word. Antes de editarlo, sincroniza y avisa al equipo; al terminar, súbelo junto con su PDF.
 
 ## Estado de la documentación
