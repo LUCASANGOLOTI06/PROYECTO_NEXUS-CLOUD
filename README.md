@@ -145,22 +145,12 @@ nexus-cloud/
 ├── README.md
 ├── .gitignore                                   # Evita subir secretos y archivos temporales
 │
-├── docs/                                        # Documentación técnica centralizada
+├── docs/                                        # Documentación técnica
 │   ├── README.md
-│   ├── Nexus-Cloud_Documentacion_Tecnica.docx   # Documento central (Word, editable)
-│   ├── Nexus-Cloud_Documentacion_Tecnica.pdf    # Copia en PDF para leer en GitHub
 │   ├── img/                                     # Banner, logo y diagrama de arquitectura
-│   └── capturas/                                # Capturas de pantalla, una carpeta por sprint
-│       ├── sprint1/                             # Infraestructura en Proxmox
-│       ├── sprint2/                             # Automatización con Ansible
-│       ├── sprint3/                             # Clúster Kubernetes (k3s)
-│       ├── sprint4/                             # Red y políticas con Cilium
-│       ├── sprint5/                             # Identidad con Keycloak
-│       ├── sprint6/                             # Monitorización con Prometheus y Grafana
-│       ├── sprint7/                             # Detección con Falco
-│       ├── sprint8/                             # IA y respuesta automática
-│       ├── sprint9/                             # Backups con Velero y MinIO
-│       └── sprint10/                            # Pruebas finales y defensa
+│   └── sprint1/                                 # Documentación hasta el Sprint 1
+│       ├── Nexus-Cloud_Documentacion_Tecnica.docx
+│       └── Nexus-Cloud_Documentacion_Tecnica.pdf
 │
 ├── infra/                                       # Diseño e inventario de la infraestructura
 │   └── README.md
@@ -175,7 +165,7 @@ nexus-cloud/
     └── README.md
 ```
 
-> Las capturas se nombran `S<sprint>-<número>-descripcion.png` (por ejemplo, `docs/capturas/sprint1/S1-04-cpu-host.png`), con la misma numeración que en la documentación.
+> Al cerrar cada sprint se añade su carpeta (`docs/sprint2/`, `docs/sprint3/`…) con la documentación actualizada hasta ese sprint.
 
 ---
 
@@ -183,8 +173,8 @@ nexus-cloud/
 
 | Documento | Descripción |
 |---|---|
-| [Documentación técnica (PDF)](docs/Nexus-Cloud_Documentacion_Tecnica.pdf) | Documento central del proyecto, sprint a sprint |
-| [Documentación técnica (Word)](docs/Nexus-Cloud_Documentacion_Tecnica.docx) | Versión editable del mismo documento |
+| [Documentación técnica · Sprint 1 (PDF)](docs/sprint1/Nexus-Cloud_Documentacion_Tecnica.pdf) | Documentación del proyecto hasta el Sprint 1 |
+| [Documentación técnica · Sprint 1 (Word)](docs/sprint1/Nexus-Cloud_Documentacion_Tecnica.docx) | Versión editable del mismo documento |
 | [Infraestructura e inventario](infra/) | Máquinas, redes, recursos y decisiones de diseño |
 
 ---
